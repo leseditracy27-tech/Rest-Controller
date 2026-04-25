@@ -2,48 +2,35 @@ package com.example.crudapp.service;
 
 import com.example.crudapp.dto.UserCreateDto;
 import com.example.crudapp.dto.UserEditDto;
+import com.example.crudapp.dto.UserResponseDto;
 import com.example.crudapp.model.User;
 import org.springframework.data.domain.Page;
-import com.example.crudapp.dto.UserResponseDto;
+
 import java.util.List;
 
 public interface UserService {
 
-    // =======================
-    // CORE CRUD (REST STYLE)
-    // =======================
+    List<UserResponseDto> getAllUsers();
 
-    List<User> getAllUsers();
+    User login(String email, String password);
 
-    User getUserById(Long id);
+    UserResponseDto getUserById(Long id);
 
-    User saveNewUser(UserCreateDto dto);
+    UserResponseDto createUser(UserCreateDto dto);
 
-    User updateUser(Long id, UserEditDto dto);
+    UserResponseDto updateUser(Long id, UserEditDto dto);
 
     void deleteUser(Long id);
 
-    // =======================
-    // PAGINATION + SEARCH
-    // =======================
-
-    Page<User> getUsersPaginated(int page);
+    Page<UserResponseDto> getUsersPaginated(int page, int size);
 
     Page<User> searchUsersPaginated(String keyword, int page);
 
-    // =======================
-    // STATS
-    // =======================
+    Page<UserResponseDto> searchUsersPaginated(String keyword, int page, int size);
 
     long countUsers();
 
     long countAdmins();
 
-    // =======================
-    // AUTH SUPPORT
-    // =======================
-
     User findByEmail(String email);
-
-    UserResponseDto mapToDto(User user);
 }

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Controller
 @RequestMapping("/user")
@@ -20,9 +21,15 @@ public class UserController {
 
     @GetMapping
     public String userHome(Model model,
-                           @AuthenticationPrincipal org.springframework.security.core.userdetails.User userDetails) {
+                           @AuthenticationPrincipal UserDetails userDetails) {
 
-        String email = userDetails.getUsername().toLowerCase(); // 🔥 FIX
+        // ✅ FIX 1: prevent crash if not logged in
+        if (userDetails == null) {
+            return "redirect:/login.html";
+        }
+
+        // ✅ FIX 2: safe email handling
+        String email = userDetails.getUsername().toLowerCase();
 
         User user = userService.findByEmail(email);
 
